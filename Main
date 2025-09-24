@@ -1,0 +1,32 @@
+import java.awt.Robot;
+import java.awt.event.*;
+
+import com.assemblyai.api.AssemblyAI;
+
+public class Main {
+
+	public static void main (String... strings) {
+	
+		Robot bot = null;
+		try {
+			bot = new Robot();
+		} catch (Exception failed) {
+			System.out.println("Failed to initialize the bot");
+		}
+		
+		int click = InputEvent.BUTTON1_DOWN_MASK;
+		bot.mouseMove(2000, 1350);
+		bot.mousePress(click);
+		bot.mouseRelease(click);
+		
+		for (char c : "I like playing with fire, and Java.".toCharArray()) {
+	        int code = KeyEvent.getExtendedKeyCodeForChar(c);
+	        if (Character.isUpperCase(c))
+	            bot.keyPress(KeyEvent.VK_SHIFT);
+	        bot.keyPress(code);
+	        bot.keyRelease(code);
+	        if (Character.isUpperCase(c))
+	            bot.keyRelease(KeyEvent.VK_SHIFT);
+	    }
+	}
+}
